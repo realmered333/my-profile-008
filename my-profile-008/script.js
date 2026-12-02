@@ -297,3 +297,66 @@ if (contactForm) {
         if (contactMessage) contactMessage.classList.remove('is-invalid');
     });
 }
+// =====================================================================
+// ส่วนที่ 6: ระบบแบบฟอร์มสมัครสมาชิก (Register Form)
+// =====================================================================
+const registerForm = document.getElementById('registerForm');
+const registerAlert = document.getElementById('registerAlert');
+
+function showRegisterAlert(type, title, text) {
+    if (!registerAlert) return;
+    registerAlert.className = `contact-alert ${type}`;
+    const iconEl = registerAlert.querySelector('.alert-icon');
+    const titleEl = registerAlert.querySelector('.alert-title');
+    const textEl = registerAlert.querySelector('.alert-text');
+
+    if (iconEl) iconEl.textContent = type === 'success' ? '🎉' : '⚠️';
+    if (titleEl) titleEl.textContent = title;
+    if (textEl) textEl.textContent = text;
+
+    registerAlert.style.display = 'flex';
+    registerAlert.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+if (registerForm) {
+    registerForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const fullname = document.getElementById('regFullname').value.trim();
+        const email = document.getElementById('regEmail').value.trim();
+        const phone = document.getElementById('regPhone').value.trim();
+        const birthdate = document.getElementById('regBirthdate').value;
+        const education = document.getElementById('regEducation').value;
+        const genderEl = document.querySelector('input[name="gender"]:checked');
+        const gender = genderEl ? genderEl.value : '-';
+
+        const hobbyEls = document.querySelectorAll('input[name="hobbies"]:checked');
+        const hobbies = Array.from(hobbyEls).map(cb => cb.value);
+        const hobbyText = hobbies.length > 0 ? hobbies.join(', ') : 'ไม่ได้ระบุ';
+
+        showRegisterAlert(
+            'success',
+            `สมัครสมาชิกสำเร็จ! ยินดีต้อนรับคุณ ${fullname}`,
+            `อีเมล: ${email} | เบอร์โทร: ${phone} | เพศ: ${gender} | การศึกษา: ${education} | งานอดิเรก: ${hobbyText}`
+        );
+
+        alert(
+            `สมัครสมาชิกเรียบร้อยแล้ว!\n` +
+            `ชื่อ-นามสกุล: ${fullname}\n` +
+            `อีเมล: ${email}\n` +
+            `เบอร์โทรศัพท์: ${phone}\n` +
+            `วันเดือนปีเกิด: ${birthdate}\n` +
+            `เพศ: ${gender}\n` +
+            `ระดับการศึกษา: ${education}\n` +
+            `งานอดิเรก: ${hobbyText}`
+        );
+
+        registerForm.reset();
+    });
+
+    registerForm.addEventListener('reset', function () {
+        if (registerAlert) {
+            registerAlert.style.display = 'none';
+        }
+    });
+}

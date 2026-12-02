@@ -20,6 +20,7 @@
                     <li><a href="#skills" class="sparkle-btn">ทักษะ</a></li>
                     <li><a href="#works" class="sparkle-btn">ผลงาน</a></li>
                     <li><a href="#contact" class="sparkle-btn">ติดต่อเรา</a></li>
+                    <li><a href="#register" class="sparkle-btn nav-register-link">สมัครสมาชิก</a></li>
                 </ul>
             </nav>
             <div class="theme-switch-wrapper">
@@ -48,7 +49,6 @@
     </main>
 
     <main class="main-container">
-
         
         <section id="skills" class="card">
             <h2 class="card-title">ทักษะที่สนใจ</h2>
@@ -59,7 +59,6 @@
             </ul>
         </section>
 
-        
         <section id="works" class="card">
             <h2 class="card-title">ผลงานของณัฐรดี</h2>
             <div class="project-box">
@@ -70,7 +69,7 @@
             </div>
         </section>
 
-        <!-- ส่วนที่ 2: ระบบประมาณการค่าบริการพัฒนาเว็บไซต์ (Website Cost Estimator) -->
+        <!-- ระบบประมาณการค่าบริการพัฒนาเว็บไซต์ -->
         <section id="estimatorSection" class="card">
             <h2 class="card-title">ประมาณการค่าบริการพัฒนาเว็บไซต์</h2>
             <div class="project-box">
@@ -83,7 +82,170 @@
             </div>
         </section>
 
-        <!-- ส่วนที่ 3: แบบฟอร์มติดต่อ (Contact Form) -->
+        <!-- ส่วนที่ 2 & 3: แบบฟอร์มสมัครสมาชิก (Register Form) -->
+        <section id="register" class="card">
+            <h2 class="card-title">สมัครสมาชิก (Register)</h2>
+            <div class="contact-box">
+                <p class="contact-desc">
+                    กรอกข้อมูลด้านล่างเพื่อลงทะเบียนเข้าสู่ระบบสมาชิกของเว็บไซต์ Portfolio
+                </p>
+
+                <!-- กล่องข้อความแจ้งเตือนการสมัครสมาชิก -->
+                <div id="registerAlert" class="contact-alert" style="display: none;" role="alert">
+                    <span class="alert-icon"></span>
+                    <div class="alert-content">
+                        <strong class="alert-title"></strong>
+                        <p class="alert-text"></p>
+                    </div>
+                </div>
+
+                <form id="registerForm" class="contact-form">
+                    <div class="form-row">
+                        <!-- 1. ชื่อ-นามสกุล (text) -->
+                        <div class="form-group">
+                            <label for="regFullname">ชื่อ-นามสกุล <span class="required-star">*</span></label>
+                            <input 
+                                type="text" 
+                                id="regFullname" 
+                                name="fullname" 
+                                class="form-control" 
+                                placeholder="เช่น ณัฐรดี ทิพวัฒน์" 
+                                required
+                            />
+                        </div>
+
+                        <!-- 2. อีเมล (email) -->
+                        <div class="form-group">
+                            <label for="regEmail">อีเมล <span class="required-star">*</span></label>
+                            <input 
+                                type="email" 
+                                id="regEmail" 
+                                name="email" 
+                                class="form-control" 
+                                placeholder="เช่น member@example.com" 
+                                required
+                            />
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <!-- 3. รหัสผ่าน (password) -->
+                        <div class="form-group">
+                            <label for="regPassword">รหัสผ่าน <span class="required-star">*</span></label>
+                            <input 
+                                type="password" 
+                                id="regPassword" 
+                                name="password" 
+                                class="form-control" 
+                                placeholder="ตั้งรหัสผ่านอย่างน้อย 6 ตัวอักษร" 
+                                minlength="6"
+                                required
+                            />
+                        </div>
+
+                        <!-- 4. เบอร์โทรศัพท์ (tel) -->
+                        <div class="form-group">
+                            <label for="regPhone">เบอร์โทรศัพท์ <span class="required-star">*</span></label>
+                            <input 
+                                type="tel" 
+                                id="regPhone" 
+                                name="phone" 
+                                class="form-control" 
+                                placeholder="เช่น 0812345678" 
+                                pattern="[0-9]{9,10}"
+                                required
+                            />
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <!-- 5. วันเดือนปีเกิด (date) -->
+                        <div class="form-group">
+                            <label for="regBirthdate">วันเดือนปีเกิด <span class="required-star">*</span></label>
+                            <input 
+                                type="date" 
+                                id="regBirthdate" 
+                                name="birthdate" 
+                                class="form-control" 
+                                required
+                            />
+                        </div>
+
+                        <!-- 8. ระดับการศึกษา (select และ option) -->
+                        <div class="form-group">
+                            <label for="regEducation">ระดับการศึกษา <span class="required-star">*</span></label>
+                            <select id="regEducation" name="education" class="form-control" required>
+                                <option value="" disabled selected>-- กรุณาเลือกระดับการศึกษา --</option>
+                                <option value="มัธยมศึกษาตอนต้น">มัธยมศึกษาตอนต้น</option>
+                                <option value="มัธยมศึกษาตอนปลาย / ปวช.">มัธยมศึกษาตอนปลาย / ปวช.</option>
+                                <option value="อนุปริญญา / ปวส.">อนุปริญญา / ปวส.</option>
+                                <option value="ปริญญาตรี">ปริญญาตรี</option>
+                                <option value="ปริญญาโท">ปริญญาโท</option>
+                                <option value="ปริญญาเอก">ปริญญาเอก</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 6. เพศ (radio) -->
+                    <div class="form-group">
+                        <label>เพศ <span class="required-star">*</span></label>
+                        <div class="option-group">
+                            <label class="option-item" for="genderMale">
+                                <input type="radio" id="genderMale" name="gender" value="ชาย" required />
+                                <span>ชาย</span>
+                            </label>
+                            <label class="option-item" for="genderFemale">
+                                <input type="radio" id="genderFemale" name="gender" value="หญิง" required />
+                                <span>หญิง</span>
+                            </label>
+                            <label class="option-item" for="genderOther">
+                                <input type="radio" id="genderOther" name="gender" value="อื่นๆ / ไม่ระบุ" required />
+                                <span>อื่นๆ / ไม่ระบุ</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 7. งานอดิเรก (checkbox) -->
+                    <div class="form-group">
+                        <label>งานอดิเรก (เลือกได้มากกว่า 1 ข้อ)</label>
+                        <div class="option-group">
+                            <label class="option-item" for="hobbyCoding">
+                                <input type="checkbox" id="hobbyCoding" name="hobbies" value="เขียนโค้ด / พัฒนาเว็บ" />
+                                <span>เขียนโค้ด / พัฒนาเว็บ</span>
+                            </label>
+                            <label class="option-item" for="hobbyReading">
+                                <input type="checkbox" id="hobbyReading" name="hobbies" value="อ่านหนังสือ" />
+                                <span>อ่านหนังสือ</span>
+                            </label>
+                            <label class="option-item" for="hobbyMusic">
+                                <input type="checkbox" id="hobbyMusic" name="hobbies" value="ฟังเพลง / เล่นดนตรี" />
+                                <span>ฟังเพลง / เล่นดนตรี</span>
+                            </label>
+                            <label class="option-item" for="hobbyGaming">
+                                <input type="checkbox" id="hobbyGaming" name="hobbies" value="เล่นเกม" />
+                                <span>เล่นเกม</span>
+                            </label>
+                            <label class="option-item" for="hobbySport">
+                                <input type="checkbox" id="hobbySport" name="hobbies" value="ออกกำลังกาย" />
+                                <span>ออกกำลังกาย</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- ปุ่ม Submit และ Reset -->
+                    <div class="form-actions">
+                        <button type="submit" id="registerSubmitBtn" class="greetingBtn">
+                            สมัครสมาชิก
+                        </button>
+                        <button type="reset" id="registerResetBtn" class="btn-reset">
+                            ล้างข้อมูล
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- แบบฟอร์มติดต่อ (Contact Form) -->
         <section id="contact" class="card">
             <h2 class="card-title">ติดต่อฉัน (Contact Me)</h2>
             <div class="contact-box">
@@ -91,7 +253,6 @@
                     หากคุณมีคำถาม ข้อเสนอแนะ หรือต้องการติดต่องาน สามารถส่งข้อความผ่านแบบฟอร์มด้านล่างนี้ได้เลยค่ะ
                 </p>
 
-                <!-- กล่องข้อความแจ้งเตือน (Alert Notification Banner) -->
                 <div id="contactAlert" class="contact-alert" style="display: none;" role="alert">
                     <span class="alert-icon"></span>
                     <div class="alert-content">
@@ -148,7 +309,6 @@
 
     </main>
 
-    
     <footer id="footer" class="site-footer">
         <p>My Developer Portfolio</p>
         <p>สร้างด้วย HTML และ CSS</p>

@@ -636,3 +636,91 @@ button:active {
     padding: 10px;
     width: 100%;
 }
+/* ===================================================
+   Register Form & Navigation Highlight Styles
+   =================================================== */
+.nav-menu li a.nav-register-link {
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.nav-menu li a.nav-register-link:hover {
+    background-color: var(--btn-hover);
+    color: var(--btn-text);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.option-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.option-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--input-bg);
+    border: 1.5px solid var(--input-border);
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500 !important;
+    font-size: 14px !important;
+    color: var(--text-primary);
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.option-item:hover {
+    border-color: var(--input-focus);
+}
+
+.option-item input[type="radio"],
+.option-item input[type="checkbox"] {
+    accent-color: var(--btn-bg);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 8px;
+}
+
+.btn-reset {
+    background-color: transparent;
+    color: var(--text-secondary);
+    border: 1.5px solid var(--input-border);
+}
+
+.btn-reset:hover {
+    background-color: var(--card-border);
+    color: var(--text-primary);
+}
+
+@media (max-width: 768px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+}
